@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHYME? | 詩性美學修復</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 基礎設定 & 變數 --- */
+        :root {
+            --bg-color: #FFFFFF;
+            --bg-gray: #F7F7F7;
+            --text-main: #111111;
+            --text-secondary: #666666;
+            --accent-gold: #C5A059;
+            --font-main: 'Noto Sans TC', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- 通用元件 --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-black {
+            background-color: var(--text-main);
+            color: #fff;
+            border-color: var(--text-main);
+        }
+
+        .btn-black:hover {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+
+        .btn-outline {
+            background-color: #fff;
+            color: var(--text-main);
+            border-color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+        }
+
+        /* --- 1. Hero 區 --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(to bottom, #fff 80%, #fafafa 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .hero h2 {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .hero h2 span { color: var(--accent-gold); }
+
+        .hero-image {
+            max-width: 300px;
+            margin: 0 auto 40px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* --- 2. 品牌故事區 --- */
+        .brand-story {
+            text-align: center;
+        }
+
+        .story-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .story-tag {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .story-text {
+            font-weight: 300;
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--text-secondary);
+        }
+
+        .story-divider {
+            width: 60px;
+            height: 1px;
+            background-color: var(--accent-gold);
+            margin: 30px auto;
+        }
+
+        /* --- 3. 熱銷產品區 --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img-box {
+            background-color: var(--bg-gray);
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .product-img-box img {
+            max-height: 80%;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img-box img {
+            transform: scale(1.05);
+        }
+
+        .product-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .product-slogan {
+            font-weight: 300;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* --- 4. 醫師推薦區 --- */
+        .doctor-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .doctor-img {
+            flex: 1;
+            min-width: 300px;
+            height: 500px;
+            background-color: #eee;
+            /* 模擬黑白濾鏡 */
+            filter: grayscale(100%); 
+            overflow: hidden;
+        }
+        
+        .doctor-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .doctor-text {
+            flex: 1;
+            min-width: 300px;
+            padding: 60px;
+            background-color: #fff;
+        }
+
+        .quote-mark {
+            font-size: 4rem;
+            color: var(--accent-gold);
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .quote-content {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin: 20px 0 30px;
+        }
+
+        .doctor-name {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .doctor-title {
+            font-weight: 300;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- 5. 會員招募區 --- */
+        .membership {
+            background-color: var(--bg-gray);
+            text-align: center;
+        }
+
+        .membership p {
+            font-weight: 300;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+        }
+
+        .membership .highlight {
+            font-weight: 400;
+            color: var(--text-main);
+        }
+
+        .member-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* --- 6. Footer --- */
+        footer {
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+            letter-spacing: 2px;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* --- RWD --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero-btns { flex-direction: column; width: 100%; max-width: 300px; }
+            .btn { width: 100%; text-align: center; }
+            .section-padding { padding: 60px 0; }
+            .doctor-section { flex-direction: column; }
+            .doctor-img { width: 100%; height: 300px; }
+            .doctor-text { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>Why Me? Because I am the answer.</h1>
+        <h2>高效外泌體科研 <span>×</span> 詩性美學修復</h2>
+        
+        <img src="https://placehold.co/300x500/eaeaea/999999?text=Minimal+Bottle" alt="WHYME? Spray" class="hero-image">
+        
+        <div class="hero-btns">
+            <a href="#" class="btn btn-black">立即體驗</a>
+            <a href="#" class="btn btn-outline">探索全系列</a>
+        </div>
+    </header>
+
+    <section class="brand-story section-padding">
+        <div class="container">
+            <div class="story-content">
+                <span class="story-tag">BRAND PHILOSOPHY</span>
+                <h3 class="section-title">有時我們會問：Why me？</h3>
+                <div class="story-divider"></div>
+                <div class="story-text">
+                    「Why me？」不是脆弱，而是覺醒。<br><br>
+                    歲月將無聲痕跡停留於臉龐與情緒之間，<br>
+                    類型化的美與保養品，無法回應那道無聲的疑問。<br><br>
+                    我們選擇用<strong>再生醫學技術</strong>、<strong>乾淨成分</strong>與<strong>高效修護力</strong>，<br>
+                    回應每一位願意直視自己的你。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products section-padding">
+        <div class="container">
+            <h3 class="section-title">核心系列・科研修復</h3>
+            <div class="products-grid">
+                
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <img src="https://placehold.co/200x300/f0f0f0/cccccc?text=Serum" alt="Reset Spray Serum">
+                    </div>
+                    <div class="product-name">Reset Spray Serum</div>
+                    <div class="product-slogan">「洗完臉？噴一下就能走了。」</div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <img src="https://placehold.co/200x300/f0f0f0/cccccc?text=V-Sculpt" alt="V-Sculpt Spray">
+                    </div>
+                    <div class="product-name">V-Sculpt Spray</div>
+                    <div class="product-slogan">「一噴，臉比態度更俐落。」</div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <img src="https://placehold.co/200x300/f0f0f0/cccccc?text=Cream" alt="Respond Spray Cream">
+                    </div>
+                    <div class="product-name">Respond Spray Cream</div>
+                    <div class="product-slogan">「保養不是一門功課，是一個動作。」</div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <img src="https://placehold.co/200x300/f0f0f0/cccccc?text=Mask" alt="Mist Mask">
+                    </div>
+                    <div class="product-name">Light Again Mist Mask</div>
+                    <div class="product-slogan">「片狀面膜？對不起，我太懶了。」</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="doctor-section">
+            <div class="doctor-img">
+                <img src="https://placehold.co/600x800/dddddd/666666?text=Doctor+Photo" alt="Doctor Recommendation">
+            </div>
+            <div class="doctor-text">
+                <span class="story-tag">CLINICAL TRUST</span>
+                <h3 style="font-size: 1.8rem; margin-bottom: 20px;">來自臨床的信任推薦</h3>
+                <div class="quote-mark">“</div>
+                <p class="quote-content">
+                    這款安瓶是我術後最推薦給患者的修復產品之一，有效降低泛紅與肌膚屏障不穩的問題。
+                </p>
+                <div class="doctor-name">Dr. ANYA CHANG</div>
+                <div class="doctor-title">皮膚專科醫師 / 醫學博士</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="membership section-padding" style="margin-top: 100px;">
+        <div class="container">
+            <h3 class="section-title">加入 WHY ME？會員</h3>
+            <p>
+                首次註冊即享 <span class="highlight">95折</span> 購物優惠<br>
+                搶先獲得新品試用與醫師私房建議
+            </p>
+            <p style="font-style: italic; margin-bottom: 40px; color: var(--accent-gold);">
+                「美，不是命運，而是選擇。」
+            </p>
+            <div class="member-btns">
+                <a href="#" class="btn btn-black">立即註冊</a>
+                <a href="#" class="btn btn-outline" style="background: transparent;">登入帳戶</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <a href="#" class="footer-logo">WHYME?</a>
+            <div class="footer-nav">
+                <a href="#">品牌故事</a>
+                <a href="#">產品系列</a>
+                <a href="#">聯絡我們</a>
+            </div>
+            <div class="copyright">
+                © 2025 WHYME? Skincare. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
